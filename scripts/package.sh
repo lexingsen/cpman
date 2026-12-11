@@ -2,7 +2,7 @@
 # Builds a macOS .app bundle or a Linux tarball.
 #
 #   ./scripts/package.sh                 # native target
-#   VERSION=0.1.0 ./scripts/package.sh   # explicit version
+#   VERSION=0.1.1 ./scripts/package.sh   # explicit version
 #   SKIP_BUILD=1 ./scripts/package.sh    # reuse target/<...>/release/cpman
 #
 # Artifacts and SHA-256 files are written to dist/.

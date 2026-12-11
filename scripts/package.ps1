@@ -1,13 +1,15 @@
 # Builds the portable Windows zip in dist/ together with a SHA-256 file.
 #
 #   .\scripts\package.ps1
-#   .\scripts\package.ps1 -Version 0.1.0
+#   .\scripts\package.ps1 -Version 0.1.1
 #   .\scripts\package.ps1 -Cargo D:\ServBay\bin\cargo.cmd -SkipBuild
+#   .\scripts\package.ps1 -Installer        # also build the Inno Setup installer
 param(
     [string]$Version = "",
     [string]$Target = "",
     [string]$Cargo = "cargo",
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [switch]$Installer
 )
 
 $ErrorActionPreference = "Stop"
@@ -70,6 +72,13 @@ try {
 
     Write-Output "built $archive"
     Write-Output "wrote $archive.sha256"
+
+    if ($Installer) {
+        if ($Target -and $Target -notmatch "x86_64") {
+            throw "the Windows installer is only produced for x86_64 (target: $Target)"
+        }
+        & (Join-Path $PSScriptRoot "installer.ps1") -Version $Version -Source (Split-Path -Parent $binary)
+    }
 }
 finally {
     Pop-Location

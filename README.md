@@ -55,13 +55,14 @@ cargo build --release
 
 | 平台 | 文件 | 内容 |
 | --- | --- | --- |
-| Windows x86_64 | `cpman-<版本>-windows-x86_64.zip` | `cpman.exe`（便携版）、图标、README、LICENSE、SKILL.md |
+| Windows x86_64（安装版） | `cpman-<版本>-windows-x86_64-setup.exe` | 安装向导、开始菜单 / 桌面快捷方式、可选加入 PATH |
+| Windows x86_64（便携版） | `cpman-<版本>-windows-x86_64.zip` | `cpman.exe`、图标、README、LICENSE、SKILL.md |
 | macOS Apple Silicon | `cpman-<版本>-macos-arm64.zip` | `CPMan.app`（arm64） |
 | macOS Intel | `cpman-<版本>-macos-x86_64.zip` | `CPMan.app`（x86_64） |
 | Linux x86_64 | `cpman-<版本>-linux-x86_64.tar.gz` | `cpman`、`.desktop`、hicolor 图标、`install.sh` |
 | Linux arm64 | `cpman-<版本>-linux-aarch64.tar.gz` | 同上（aarch64） |
 
-- **Windows**：解压后直接运行 `cpman.exe`，不需要安装。CLI 与 MCP 用的是同一个 exe。exe 未做代码签名，SmartScreen 可能提示，选择「更多信息 → 仍要运行」即可。
+- **Windows**：推荐运行 `...-setup.exe` 按向导安装；勾选 **Add CPMan to PATH** 后，终端、Claude Code 和 Codex 里可以直接使用 `cpman`。也可以使用便携版，解压后直接运行 `cpman.exe`，不需要安装。两种方式共用 CLI 与 MCP 的同一个 exe；双击打开窗口只显示 GUI，不会再留下终端窗口，从终端执行 `cpman info` 等命令时输出照常。exe 与安装包都未做代码签名，SmartScreen 可能提示，选择「更多信息 → 仍要运行」即可。
 - **macOS**：解压后把 `CPMan.app` 拖进「应用程序」。安装包**未签名、未公证**，首次启动请右键 →「打开」；如果仍被拦截，执行 `xattr -dr com.apple.quarantine /Applications/CPMan.app`。
 - **Linux**：解压后进入目录执行 `./install.sh`，默认安装到 `~/.local/bin` 与 `~/.local/share`；也可以用 `PREFIX=/usr/local ./install.sh` 安装到系统目录。
 
@@ -143,8 +144,8 @@ cargo test -p cpman-core      # 核心单元测试
 仓库自带打包脚本和 GitHub Actions 工作流：
 
 ```powershell
-# Windows 便携 zip → dist/
-.\scripts\package.ps1
+# Windows 便携 zip + 安装程序 → dist/
+.\scripts\package.ps1 -Installer
 ```
 
 ```bash
@@ -154,10 +155,12 @@ cargo test -p cpman-core      # 核心单元测试
 
 脚本会读取 `Cargo.toml` 里的 workspace 版本，构建 release，复制 README / LICENSE / SKILL.md，并生成 `.sha256`。Windows 用 `-SkipBuild`、macOS/Linux 用 `SKIP_BUILD=1` 可复用已有二进制。
 
+Windows 安装程序由 Inno Setup 6 生成（`packaging/windows/cpman.iss`）。本地打包前先安装 Inno Setup 6；脚本会自动查找 `%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`、Program Files，或读取 `INNO_SETUP_ISCC`。只生成安装程序而不重打 zip 时运行 `.\scripts\installer.ps1`。
+
 CI 配置在 `.github/workflows/release.yml`：
 
-- 推送 `v*` tag（例如 `git tag v0.1.0 && git push origin v0.1.0`）会构建全部平台并发布 GitHub Release；`workflow_dispatch` 只构建，产物在 Actions 的 Artifacts 里。
-- 矩阵：Windows x86_64、macOS arm64、macOS x86_64、Linux x86_64、Linux aarch64。
+- 推送 `v*` tag（例如 `git tag v0.1.1 && git push origin v0.1.1`）会构建全部平台并发布 GitHub Release；`workflow_dispatch` 只构建，产物在 Actions 的 Artifacts 里。
+- 矩阵：Windows x86_64、macOS arm64、macOS x86_64、Linux x86_64、Linux aarch64。Windows 任务会安装 Inno Setup，同时产出便携 zip 和 `setup.exe`，两者都附 `.sha256`。
 - macOS 包未签名、未公证；正式对外分发需要 Apple Developer 证书，并在工作流里补 `codesign` / `notarytool` 步骤。
 
 图标资源：`assets/icon.svg` 是 1024×1024 矢量母版；`assets/icons/png/` 提供 16–1024 的 PNG，`cpman.ico` / `cpman.icns` 供 Windows 和 macOS 使用，`assets/icons/hicolor/` 是 Linux 图标主题目录。Windows 构建时 `build.rs` 会把 ico 嵌入 exe；运行时的窗口图标使用 256px PNG，macOS 则读取 app bundle 里的 icns。
