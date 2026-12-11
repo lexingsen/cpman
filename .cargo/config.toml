@@ -1,0 +1,13 @@
+# crates.io is often unreachable from mainland China; use a mirror.
+# Remove this file (or set CPMAN_CRATES_IO=direct) if you have direct access.
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[net]
+retry = 10
+
+[http]
+multiplexing = false

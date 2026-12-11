@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="CPMan">
+  <title>CPMan</title>
+  <defs>
+    <linearGradient id="tile" x1="140" y1="90" x2="884" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#79adff"/>
+      <stop offset="0.34" stop-color="#4f8cff"/>
+      <stop offset="0.7" stop-color="#2f6bff"/>
+      <stop offset="1" stop-color="#1a3fbe"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.28" cy="0.18" r="0.78">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="0.52" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="512" y1="32" x2="512" y2="992" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00124d" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="cut" x1="404" y1="176" x2="628" y2="828" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e3150"/>
+      <stop offset="0.4" stop-color="#0e192c"/>
+      <stop offset="1" stop-color="#05080f"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+    <filter id="inner" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="tileClip"><rect x="32" y="32" width="960" height="960" rx="224"/></clipPath>
+    <clipPath id="boltClip"><path d="M572 140 L290 566 H486 L432 884 L734 448 H538 Z"/></clipPath>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#tile)"/>
+  <g clip-path="url(#tileClip)">
+    <rect x="32" y="32" width="960" height="960" fill="url(#sheen)"/>
+    <rect x="32" y="32" width="960" height="960" fill="url(#grid)"/>
+    <rect x="32" y="32" width="960" height="960" fill="url(#shade)"/>
+    <path d="M572 140 L290 566 H486 L432 884 L734 448 H538 Z" fill="url(#cut)" stroke="url(#cut)" stroke-width="20" stroke-linejoin="round"/>
+    <g clip-path="url(#boltClip)">
+      <path d="M572 140 L290 566 H486 L432 884 L734 448 H538 Z" fill="none" stroke="#7db0ff" stroke-opacity="0.12" stroke-width="14" filter="url(#inner)"/>
+      <path d="M572 140 L290 566 H486 L432 884 L734 448 H538 Z" fill="none" stroke="#a9ccff" stroke-opacity="0.14" stroke-width="3"/>
+    </g>
+  </g>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+</svg>

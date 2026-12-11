@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=CPMan
+GenericName=API Client
+Comment=A Postman-like API client with CLI and MCP support
+Exec=cpman %U
+Icon=cpman
+Terminal=false
+Categories=Development;Network;
+Keywords=api;http;rest;postman;graphql;websocket;mcp;
+StartupNotify=true
+StartupWMClass=cpman
